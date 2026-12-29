@@ -18,6 +18,18 @@ inputs:
     description: Fail the action if a warning occurs during cache deletion
     required: false
     default: "false"
+  dry-run:
+    description: List the caches that would be deleted without deleting them
+    required: false
+    default: "false"
+  key-filter:
+    description: Only delete caches whose key matches the given glob pattern (e.g. 'npm-*'), combined with ref
+    required: false
+    default: ""
+  max-age:
+    description: Only delete caches older than the given duration (e.g. '7d', '24h', '30m'), combined with ref
+    required: false
+    default: ""
 
 runs:
   using: "node24"

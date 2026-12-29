@@ -5,6 +5,7 @@ import type { Octokit } from "@octokit/rest";
 import { main } from "../src/main";
 
 vi.mock("@actions/core");
+vi.mock("../src/summary");
 vi.mock("@actions/github", () => ({
   context: {
     repo: {
@@ -32,7 +33,6 @@ describe("delete caches", () => {
   });
 
   afterEach(() => {
-    vi.resetModules();
     vi.resetAllMocks();
   });
 
@@ -49,11 +49,13 @@ describe("delete caches", () => {
 
     await main();
 
-    expect(getActionsCacheList).toHaveBeenCalledWith({
-      owner: "test-owner",
-      repo: "test-repo",
-      ref: "refs/heads/main",
-    });
+    expect(getActionsCacheList).toHaveBeenCalledWith(
+      expect.objectContaining({
+        owner: "test-owner",
+        repo: "test-repo",
+        ref: "refs/heads/main",
+      }),
+    );
 
     expect(deleteActionsCacheById).toHaveBeenCalledTimes(1);
     expect(core.info).toHaveBeenCalledWith(
@@ -77,11 +79,13 @@ describe("delete caches", () => {
 
     await main();
 
-    expect(getActionsCacheList).toHaveBeenCalledWith({
-      owner: "test-owner",
-      repo: "test-repo",
-      ref: "refs/heads/main",
-    });
+    expect(getActionsCacheList).toHaveBeenCalledWith(
+      expect.objectContaining({
+        owner: "test-owner",
+        repo: "test-repo",
+        ref: "refs/heads/main",
+      }),
+    );
 
     expect(deleteActionsCacheById).toHaveBeenCalledTimes(2);
     expect(core.info).toHaveBeenCalledWith(
@@ -102,11 +106,13 @@ describe("delete caches", () => {
 
     await main();
 
-    expect(getActionsCacheList).toHaveBeenCalledWith({
-      owner: "test-owner",
-      repo: "test-repo",
-      ref: "refs/heads/main",
-    });
+    expect(getActionsCacheList).toHaveBeenCalledWith(
+      expect.objectContaining({
+        owner: "test-owner",
+        repo: "test-repo",
+        ref: "refs/heads/main",
+      }),
+    );
 
     expect(deleteActionsCacheById).toHaveBeenCalledTimes(2);
 

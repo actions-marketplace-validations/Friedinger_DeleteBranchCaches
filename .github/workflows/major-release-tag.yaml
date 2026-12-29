@@ -4,23 +4,12 @@ on:
   release:
     types: [published]
 
+concurrency:
+  group: ${{ github.workflow }}
+  queue: max
+
 jobs:
-  update-major:
-    name: Update Major Release Tag
-    runs-on: ubuntu-latest
-    if: ${{ !github.event.release.prerelease && !github.event.release.draft }}
+  run:
+    uses: Friedinger/release-workflow/.github/workflows/action-major-release-tag.yml@f409ee2b45968f91d5d9e83357338ca3b22278a7 # v2.1.0
     permissions:
       contents: write
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Move major tag to new release
-        run: |
-          VERSION=${GITHUB_REF#refs/tags/}
-          MAJOR_VERSION=${VERSION%%.*}
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -fa "${MAJOR_VERSION}" -m "🔖 Update major version tag to $VERSION"
-          git push origin "${MAJOR_VERSION}" --force
